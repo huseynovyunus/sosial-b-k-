@@ -1,13 +1,41 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #070b12;
+  --bg-surface: rgba(15, 23, 42, 0.72);
+  --bg-surface-strong: rgba(15, 23, 42, 0.92);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-start: #0ea5e9;
+  --accent-end: #2563eb;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    color: var(--text-main);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+      radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.14), transparent 40%),
+      var(--bg-canvas);
+    min-height: 100vh;
   }
+}
+
+/* Glassmorphism səthlər (yalnız açıq/tünd ümumi bloklar pozulmasın deyə ehtiyatla) */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .font-editorial-serif {
