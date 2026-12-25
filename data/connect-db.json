@@ -1,0 +1,186 @@
+{
+  "posts": [
+    {
+      "id": "post-john-miller",
+      "authorName": "John Miller",
+      "authorHandle": "@johnmiller",
+      "authorInitials": "JM",
+      "authorTone": "blue",
+      "authorVerified": true,
+      "category": "Dünya",
+      "content": "Bu gün dünya necə dəyişir? Texnologiya həyatımızı daha rahat etsə də, bəzi problemlər də yaradır. Sizin bu barədə fikirləriniz nədir?",
+      "createdAt": "2026-12-25T22:03:09.929Z",
+      "likesCount": 24,
+      "likedByMe": false,
+      "repostsCount": 6,
+      "repostedByMe": false,
+      "sharesCount": 3,
+      "bookmarkedByMe": false,
+      "isMine": false,
+      "comments": [
+        {
+          "id": "cmt-1",
+          "authorName": "Aysel Həsənova",
+          "authorHandle": "@aysel",
+          "authorInitials": "AH",
+          "authorTone": "teal",
+          "text": "Məncə balans vacibdir. Texnologiya bizə xidmət etməlidir, əksinə olmamalıdır.",
+          "createdAt": "2026-12-25T22:04:09.929Z"
+        },
+        {
+          "id": "cmt-2",
+          "authorName": "Kamran Əliyev",
+          "authorHandle": "@kamran",
+          "authorInitials": "KƏ",
+          "authorTone": "indigo",
+          "text": "Ən böyük üstünlüyü sürətli məlumat mübadiləsidir, amma real ünsiyyəti də unutmayaq.",
+          "createdAt": "2026-12-25T22:06:09.929Z"
+        }
+      ]
+    },
+    {
+      "id": "post-sarah-adams",
+      "authorName": "Sarah Adams",
+      "authorHandle": "@sarahadams",
+      "authorInitials": "SA",
+      "authorTone": "emerald",
+      "authorVerified": true,
+      "category": "Azərbaycan",
+      "content": "Kiçik xoşbəxtliklər həyatı daha gözəl edir. 😊",
+      "createdAt": "2026-12-25T21:56:09.929Z",
+      "likesCount": 18,
+      "likedByMe": false,
+      "repostsCount": 4,
+      "repostedByMe": false,
+      "sharesCount": 1,
+      "bookmarkedByMe": false,
+      "isMine": false,
+      "comments": [
+        {
+          "id": "cmt-3",
+          "authorName": "Nigar Məmmədova",
+          "authorHandle": "@nigar",
+          "authorInitials": "NM",
+          "authorTone": "rose",
+          "text": "Tamamilə razıyam! Səhər qəhvəsi və yaxşı xəbər günü dəyişir.",
+          "createdAt": "2026-12-25T21:59:09.929Z"
+        }
+      ]
+    },
+    {
+      "id": "post-tech-review",
+      "authorName": "Tech Review",
+      "authorHandle": "@techreview",
+      "authorInitials": "TR",
+      "authorTone": "purple",
+      "authorVerified": true,
+      "category": "Texnologiya",
+      "content": "Gələcəyin texnologiyaları haqqında nə düşünürsünüz? Süni intellekt həyatımızı necə dəyişəcək?",
+      "createdAt": "2026-12-25T21:48:09.929Z",
+      "likesCount": 32,
+      "likedByMe": false,
+      "repostsCount": 8,
+      "repostedByMe": false,
+      "sharesCount": 5,
+      "bookmarkedByMe": false,
+      "isMine": false,
+      "comments": [
+        {
+          "id": "cmt-4",
+          "authorName": "Rəşad Quliyev",
+          "authorHandle": "@rashadq",
+          "authorInitials": "RQ",
+          "authorTone": "blue",
+          "text": "Təhsil və tibb sahəsində böyük irəliləyişlər olacaq. Hər şey maraqlı görünür.",
+          "createdAt": "2026-12-25T21:52:09.929Z"
+        },
+        {
+          "id": "cmt-5",
+          "authorName": "Leyla Rzayeva",
+          "authorHandle": "@leylar",
+          "authorInitials": "LR",
+          "authorTone": "emerald",
+          "text": "Yeni peşələr yaranacaq, əsas olan öyrənməyə açıq olmaqdır.",
+          "createdAt": "2026-12-25T21:54:09.929Z"
+        },
+        {
+          "id": "cmt-6",
+          "authorName": "John Miller",
+          "authorHandle": "@johnmiller",
+          "authorInitials": "JM",
+          "authorTone": "blue",
+          "authorVerified": true,
+          "text": "Yaxşı sualdır — bu mövzuda ayrıca müzakirə açmaq olar!",
+          "createdAt": "2026-12-25T21:58:09.929Z"
+        }
+      ]
+    },
+    {
+      "id": "post-elvin-karimov",
+      "authorName": "Elvin Kərimov",
+      "authorHandle": "@elvink",
+      "authorInitials": "EK",
+      "authorTone": "indigo",
+      "authorVerified": false,
+      "category": "Cəmiyyət",
+      "content": "Həftə sonu kitab oxumaq üçün sakit məkan axtarıram. Bakıda tövsiyə edə biləcəyiniz rahat yerlər varmı?",
+      "createdAt": "2026-12-25T21:21:09.929Z",
+      "likesCount": 15,
+      "likedByMe": false,
+      "repostsCount": 2,
+      "repostedByMe": false,
+      "sharesCount": 2,
+      "bookmarkedByMe": false,
+      "isMine": false,
+      "comments": [
+        {
+          "id": "cmt-7",
+          "authorName": "Sarah Adams",
+          "authorHandle": "@sarahadams",
+          "authorInitials": "SA",
+          "authorTone": "emerald",
+          "authorVerified": true,
+          "text": "Dənizkənarı bulvar ətrafındakı sakit kafelər çox rahat olur.",
+          "createdAt": "2026-12-25T21:33:09.929Z"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "type": "comment",
+      "actorName": "John Miller",
+      "message": "“Dünya” bölməsində yeni müzakirə başladıb.",
+      "postId": "post-john-miller",
+      "createdAt": "2026-12-25T22:03:09.929Z",
+      "read": false
+    },
+    {
+      "id": "ntf-2",
+      "type": "like",
+      "actorName": "Tech Review",
+      "message": "Süni intellekt haqqında paylaşım populyarlaşır.",
+      "postId": "post-tech-review",
+      "createdAt": "2026-12-25T21:50:09.929Z",
+      "read": false
+    },
+    {
+      "id": "ntf-3",
+      "type": "system",
+      "actorName": "24Connect",
+      "message": "Xoş gəldiniz! İlk fikrinizi paylaşın və müzakirəyə qoşulun.",
+      "createdAt": "2026-12-25T21:08:09.929Z",
+      "read": false
+    }
+  ],
+  "reports": [],
+  "profile": {
+    "name": "İstifadəçi",
+    "handle": "@men",
+    "bio": "Fikirlərimi paylaşır və maraqlı müzakirələrə qoşuluram.",
+    "initials": "İS",
+    "avatarTone": "blue",
+    "joinedAt": "2026-12-25T22:08:09.929Z"
+  }
+}

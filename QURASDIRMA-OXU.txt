@@ -1,0 +1,18 @@
+AzMedia CMS — Kompüterdə Quraşdırma və İstifadə Bələdçisi
+==========================================================
+
+1. Hazırlıq:
+   - Endirdiyiniz ZIP arxivini kompüterinizdə istənilən qovluğa çıxarın (Extract).
+   - Kompüterdə Node.js (v18 və ya daha yeni versiya) quraşdırılmış olmalıdır: https://nodejs.org
+
+2. Proqramı İşə Salmaq:
+   - Windows: qovluqdakı "start-windows.bat" faylının üzərinə iki dəfə klikləyin.
+   - Mac / Linux: terminalda həmin qovluğa keçib "bash start-mac-linux.sh" əmrini icra edin.
+   (Və ya terminalda: "npm install" sonra "npm run dev" yazın.)
+
+3. Açılan Ünvanlar:
+   - Kənar İdarəetmə Paneli: http://localhost:3000
+   - Xəbər Saytı (Daily Dispatch): http://localhost:3000/site/daily-dispatch
+
+4. Məlumatların Saxlanması:
+   - Paneldən əlavə etdiyiniz bütün xəbərlər, səhifələr, yüklənən şəkillər, abunəçilər və baxış sayları "data/" qovluğunda yerli olaraq saxlanılır.

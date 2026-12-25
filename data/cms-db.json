@@ -1,0 +1,162 @@
+{
+  "sites": [
+    {
+      "id": "site-1",
+      "name": "Daily Dispatch",
+      "slug": "daily-dispatch",
+      "customLink": "/site/daily-dispatch",
+      "tagline": "Trusted reporting on global and national affairs",
+      "description": "Daily political, civic, and international reporting presented in classic broadsheet style.",
+      "theme": "editorial",
+      "navLinks": [
+        {
+          "id": "nl-1",
+          "label": "Top Stories",
+          "url": "#latest",
+          "openInNewTab": false
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Society & Politics",
+      "slug": "society-and-politics"
+    },
+    {
+      "id": "cat-2",
+      "name": "Technology & AI",
+      "slug": "technology-and-ai"
+    },
+    {
+      "id": "cat-3",
+      "name": "Economy",
+      "slug": "economy"
+    },
+    {
+      "id": "cat-4",
+      "name": "Culture",
+      "slug": "culture"
+    },
+    {
+      "id": "cat-5",
+      "name": "Sports",
+      "slug": "sports"
+    },
+    {
+      "id": "cat-6",
+      "name": "Science & Education",
+      "slug": "science-and-education"
+    },
+    {
+      "id": "cat-7",
+      "name": "World",
+      "slug": "world"
+    },
+    {
+      "id": "cat-8",
+      "name": "Analysis",
+      "slug": "analysis"
+    }
+  ],
+  "articles": [],
+  "tickerItems": [],
+  "pageBindings": [],
+  "pages": [
+    {
+      "id": "pg-1",
+      "title": "About & Editorial Standards",
+      "slug": "about-us",
+      "customLink": "/page/about-us",
+      "subtitle": "Our newsroom mission, fact-checking standards, and editorial team.",
+      "content": "Daily Dispatch is an independent news publication committed to timely, objective, and thoroughly verified journalism. Every report is reviewed against primary records and confirmed directly with sources prior to publication.\n\nOur editorial desk covers civic affairs, infrastructure, education, technology, and international developments. Reader feedback and community tips play a central role in shaping our daily reporting.",
+      "imageUrl": "/src/assets/images/news_gundem_baku_1796031776805.jpg",
+      "imageCaption": "Daily Dispatch central newsroom and city skyline.",
+      "siteIds": [
+        "site-1"
+      ],
+      "placement": "header",
+      "links": [
+        {
+          "id": "pgl-1",
+          "label": "Back to Top Stories",
+          "url": "/site/daily-dispatch",
+          "openInNewTab": false
+        },
+        {
+          "id": "pgl-2",
+          "label": "Contact Page",
+          "url": "/site/daily-dispatch/page/contact",
+          "openInNewTab": false
+        }
+      ],
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "createdAt": "2026-11-30T08:00:00.000Z",
+      "updatedAt": "2026-11-30T08:00:00.000Z"
+    },
+    {
+      "id": "pg-2",
+      "title": "Contact & Submit a Tip",
+      "slug": "contact",
+      "customLink": "/page/contact",
+      "subtitle": "Reader inquiries, news tips, and official partnership channels.",
+      "content": "You can send our newsroom information about important local events, public initiatives, and community stories. All submissions are reviewed daily by our duty editors.\n\nAddress: 96 Liberty Avenue, Suite 400. Email: newsroom@dailydispatch.news. For advertising or media partnerships, please reach out through our newsletter section.",
+      "imageUrl": "/src/assets/images/news_gundem_baku_1796031776805.jpg",
+      "imageCaption": "Newsroom and reader relations desk.",
+      "siteIds": [
+        "site-1"
+      ],
+      "placement": "footer",
+      "links": [
+        {
+          "id": "pgl-3",
+          "label": "Subscribe to Newsletter",
+          "url": "#subscribe",
+          "openInNewTab": false
+        }
+      ],
+      "publishedAt": "2026-11-30T07:30:00.000Z",
+      "createdAt": "2026-11-30T07:30:00.000Z",
+      "updatedAt": "2026-11-30T07:30:00.000Z"
+    },
+    {
+      "id": "pg-11",
+      "title": "Editorial Policy & Privacy",
+      "slug": "editorial-policy",
+      "customLink": "/page/editorial-policy",
+      "subtitle": "Ethical principles, subscriber data protection, and terms of use.",
+      "content": "Our reporting adheres strictly to impartiality, transparent sourcing, and rigorous fact verification across every story we publish.\n\nEmail addresses submitted through our newsletter form are used exclusively to deliver news updates and are never shared with third parties.",
+      "imageUrl": "/src/assets/images/news_gundem_baku_1796031776805.jpg",
+      "imageCaption": "Editorial integrity and ethics framework.",
+      "siteIds": [
+        "site-1"
+      ],
+      "placement": "footer",
+      "links": [],
+      "publishedAt": "2026-11-30T06:00:00.000Z",
+      "createdAt": "2026-11-30T06:00:00.000Z",
+      "updatedAt": "2026-11-30T06:00:00.000Z"
+    }
+  ],
+  "subscribers": [],
+  "viewStats": {
+    "totalViews": 0,
+    "siteViews": {},
+    "pageViews": {},
+    "articleViews": {},
+    "dailyViews": {}
+  },
+  "personalAds": [],
+  "adsenseConfig": {
+    "enabled": false,
+    "clientId": "",
+    "slotId": "",
+    "format": "auto",
+    "placement": "below-news",
+    "siteIds": [
+      "site-1"
+    ],
+    "updatedAt": "2026-11-30T14:54:45.472Z"
+  }
+}

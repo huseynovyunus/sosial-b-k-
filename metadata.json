@@ -1,0 +1,6 @@
+{
+  "name": "AzMedia Şəbəkəsi — 5 Saytlı Mərkəzi CMS",
+  "description": "Beş fərqli dizaynlı xəbər və məqalə saytını vahid mənbədən idarə edən mərkəzi platforma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
