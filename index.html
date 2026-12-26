@@ -1,23 +1,424 @@
+
 <!doctype html>
-<html lang="az" class="dark">
+<html lang="az">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>24 Qoşulun — Sosial Şəbəkə və CMS</title>
-    <meta name="description" content="Fikrinizi paylaşın, müzakirəyə qoşulun — 24 Qoşulun sosial şəbəkə və xəbər idarəetmə sistemi." />
-    <meta property="og:title" content="24 Qoşulun — Sosial Şəbəkə və CMS" />
-    <meta property="og:description" content="Fikrinizi paylaşın, müzakirəyə qoşulun." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <title>24Connect — Fikrinizi paylaşın, dünyaya qoşulun!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #e9f2ff;
+      }
+      .header-globe {
+        background: radial-gradient(
+          circle at 75% 85%,
+          #38bdf8 0%,
+          #0284c7 35%,
+          #0c4a6e 70%,
+          #082f49 100%
+        );
+      }
+    </style>
   </head>
-  <body class="bg-[#070b12] text-slate-100 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-screen text-slate-900 pb-24">
+    <!-- Üst Başlıq -->
+    <header class="header-globe relative text-white px-4 pt-4 pb-8 shadow-md overflow-hidden">
+      <div
+        class="pointer-events-none absolute -bottom-16 -right-10 w-80 h-44 rounded-full opacity-50 blur-2xl"
+        style="background: radial-gradient(circle, rgba(125,211,252,0.9) 0%, rgba(14,165,233,0.2) 60%, transparent 100%);"
+      ></div>
+
+      <div class="max-w-xl mx-auto flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 via-sky-500 to-blue-700 flex items-center justify-center font-extrabold text-xl text-white shadow-lg ring-2 ring-white/40">
+            24
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold leading-none tracking-tight">
+              <span class="text-white">24</span><span class="text-[#7ee2a8]">Connect</span>
+            </h1>
+            <p class="text-xs text-sky-100/95 mt-1 font-medium">
+              Fikrinizi paylaşın, dünyaya qoşulun!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            aria-label="Bildirişlər"
+            class="relative p-1.5 text-white hover:bg-white/10 rounded-full transition"
+          >
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11c0-3.31-1.99-6.08-5-6.77V3.5a2 2 0 1 0-4 0v.73C6.99 4.92 5 7.69 5 11v5l-2 2v1h18v-1l-2-2z"/>
+            </svg>
+            <span class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-red-600 text-[11px] font-bold flex items-center justify-center text-white ring-2 ring-[#0c4a6e]">
+              3
+            </span>
+          </button>
+          <button
+            aria-label="Menyu"
+            class="p-1.5 text-white hover:bg-white/10 rounded-lg transition"
+          >
+            <svg class="w-7 h-7 stroke-current" fill="none" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Lent Konteyneri -->
+    <main class="max-w-xl mx-auto px-3 -mt-4 space-y-3.5 relative z-20">
+      <!-- Axtarış -->
+      <div id="searchBox" class="hidden bg-white rounded-2xl shadow-sm border border-sky-100 px-3.5 py-2.5 flex items-center gap-2">
+        <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Paylaşım, müəllif və ya kateqoriya axtar..."
+          class="w-full text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+        />
+      </div>
+
+      <!-- Postlar bura render olunacaq -->
+      <div id="feedContainer" class="space-y-3.5"></div>
+    </main>
+
+    <!-- Sabit Alt Naviqasiya -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sky-100 shadow-[0_-4px_20px_rgba(2,132,199,0.12)]">
+      <div class="max-w-xl mx-auto px-3 h-16 flex items-center justify-between relative">
+        <button data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-blue-600 border-b-[3px] border-blue-600">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12 3 3 10h2v10h5v-6h4v6h5V10h2L12 3z"/>
+          </svg>
+          <span>Ana səhifə</span>
+        </button>
+
+        <button data-tab="search" class="nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-slate-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+          <span>Axtarış</span>
+        </button>
+
+        <div class="w-20 flex justify-center">
+          <button
+            id="openModalBtn"
+            aria-label="Yeni paylaşım"
+            class="-mt-7 w-14 h-14 rounded-full bg-gradient-to-b from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-[0_6px_16px_rgba(37,99,235,0.45)] ring-4 ring-white active:scale-95 transition"
+          >
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+
+        <button data-tab="popular" class="nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-slate-700">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M13.5 2s.5 3.5-2 6c-2 2-3.5 3.5-3.5 6.5a4 4 0 0 0 8 0c0-1.5-.5-3-1.5-4 1.5 1 2.5 2.8 2.5 4.5a5 5 0 0 1-10 0c0-4 2.5-6.5 4-8.5 1-1.3 2.5-4.5 2.5-4.5z"/>
+          </svg>
+          <span>Populyar</span>
+        </button>
+
+        <button data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-slate-700">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+          </svg>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Yeni Paylaşım Modalı -->
+    <div id="composerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <form id="postForm" class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-slate-900">Yeni paylaşım</h2>
+          <button type="button" id="closeModalBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <textarea
+          id="postContent"
+          rows="4"
+          maxlength="500"
+          placeholder="Nə düşünürsən? Fikrini yaz..."
+          class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+
+        <div class="mt-3 flex items-center justify-between">
+          <select
+            id="postCategory"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none"
+          >
+            <option value="Dünya">Dünya</option>
+            <option value="Azərbaycan">Azərbaycan</option>
+            <option value="Texnologiya">Texnologiya</option>
+            <option value="Cəmiyyət">Cəmiyyət</option>
+            <option value="İdman">İdman</option>
+          </select>
+
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-md"
+          >
+            Paylaş
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const posts = [
+        {
+          id: "1",
+          author: "John Miller",
+          initials: "JM",
+          avatarBg: "bg-gradient-to-b from-blue-500 to-blue-800",
+          verified: true,
+          timeAgo: "5 dəqiqə əvvəl",
+          category: "Dünya",
+          icon: "🌐",
+          content:
+            "Bu gün dünya necə dəyişir? Texnologiya həyatımızı daha rahat etsə də, bəzi problemlər də yaradır. Sizin bu barədə fikirləriniz nədir?",
+          likes: 24,
+          liked: true,
+          reposts: 6,
+          reposted: false,
+          comments: 12,
+          shares: 3,
+        },
+        {
+          id: "2",
+          author: "Sarah Adams",
+          initials: "SA",
+          avatarBg: "bg-gradient-to-b from-emerald-500 to-green-600",
+          verified: true,
+          timeAgo: "12 dəqiqə əvvəl",
+          category: "Azərbaycan",
+          icon: "🇦🇿",
+          content:
+            "Daha çox məlumat üçün aşağıdakı linklərə baxın. Faydalı və maraqlı mənbələr:",
+          links: [
+            { title: "Süni intellektin gələcəyi", url: "https://tech.az/ai-future" },
+            { title: "Dünya xəbərləri", url: "https://news.global/world" },
+            { title: "Texnologiya yenilikləri", url: "https://tech.az/innovations" },
+          ],
+          likes: 18,
+          liked: true,
+          reposts: 4,
+          reposted: false,
+          comments: 7,
+          shares: 1,
+        },
+        {
+          id: "3",
+          author: "Tech Review",
+          initials: "TR",
+          avatarBg: "bg-gradient-to-b from-purple-500 to-violet-700",
+          verified: true,
+          timeAgo: "20 dəqiqə əvvəl",
+          category: "Texnologiya",
+          icon: "⚙️",
+          content:
+            "Gələcəyin texnologiyaları haqqında nə düşünürsünüz? Süni intellekt həyatımızı necə dəyişəcək?",
+          likes: 32,
+          liked: true,
+          reposts: 8,
+          reposted: false,
+          comments: 14,
+          shares: 5,
+        },
+      ];
+
+      let activeTab = "home";
+      let searchQuery = "";
+
+      const feedContainer = document.getElementById("feedContainer");
+      const searchBox = document.getElementById("searchBox");
+      const searchInput = document.getElementById("searchInput");
+      const composerModal = document.getElementById("composerModal");
+      const postForm = document.getElementById("postForm");
+
+      function renderFeed() {
+        let list = [...posts];
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter(
+            (p) =>
+              p.content.toLowerCase().includes(q) ||
+              p.author.toLowerCase().includes(q) ||
+              p.category.toLowerCase().includes(q)
+          );
+        }
+        if (activeTab === "popular") {
+          list.sort((a, b) => b.likes + b.comments - (a.likes + a.comments));
+        }
+
+        feedContainer.innerHTML = list
+          .map(
+            (p) => `
+          <article class="bg-white/95 rounded-2xl shadow-[0_4px_20px_rgba(2,132,199,0.08)] border border-white p-4">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full ${p.avatarBg} flex items-center justify-center font-bold text-lg text-white shrink-0 shadow-sm">
+                  ${p.initials}
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-[17px] text-slate-900">${p.author}</span>
+                    ${
+                      p.verified
+                        ? `<svg class="w-4 h-4 text-blue-600 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.4 2.4 3.4-.3 1.1 3.2 3 1.7-.9 3.3.9 3.3-3 1.7-1.1 3.2-3.4-.3L12 22l-2.4-2.4-3.4.3-1.1-3.2-3-1.7.9-3.3-.9-3.3 3-1.7 1.1-3.2 3.4.3L12 2zm-1.1 13.6l5.2-5.2-1.4-1.4-3.8 3.8-1.7-1.7-1.4 1.4 3.1 3.1z"/></svg>`
+                        : ""
+                    }
+                  </div>
+                  <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-0.5 font-medium">
+                    <span>${p.timeAgo}</span>
+                    <span>•</span>
+                    <span>${p.icon}</span>
+                    <span>${p.category}</span>
+                  </div>
+                </div>
+              </div>
+              <button class="p-1 text-slate-700 hover:bg-slate-100 rounded-full" aria-label="Daha çox">•••</button>
+            </div>
+
+            <p class="mt-3 text-[16px] leading-snug text-slate-900 font-medium">${p.content}</p>
+
+            ${
+              p.links
+                ? `<div class="mt-3 divide-y divide-slate-200 border-t border-slate-100">
+                    ${p.links
+                      .map(
+                        (link) => `
+                      <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-2.5 px-1 hover:bg-sky-50/60 transition">
+                        <div class="min-w-0">
+                          <div class="text-[15px] font-bold text-blue-700 underline underline-offset-2 truncate">${link.title}</div>
+                          <div class="text-xs text-blue-600/90 truncate mt-0.5">${link.url}</div>
+                        </div>
+                        <span class="text-blue-700 font-bold text-lg ml-2">›</span>
+                      </a>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+
+            <div class="mt-3 pt-2.5 border-t border-slate-200/80 grid grid-cols-5 items-center text-xs font-bold text-slate-800 divide-x divide-slate-200">
+              <button onclick="toggleLike('${p.id}')" class="flex items-center justify-center gap-1 py-1 hover:bg-slate-50 rounded-l-lg">
+                <span class="${p.liked ? "text-red-600" : "text-slate-400"} text-sm">❤</span>
+                <span>${p.likes}</span>
+              </button>
+              <button onclick="toggleRepost('${p.id}')" class="flex items-center justify-center gap-1 py-1 hover:bg-slate-50">
+                <span class="text-blue-600 text-sm">↪</span>
+                <span>${p.reposts}</span>
+              </button>
+              <button class="flex items-center justify-center gap-1 py-1 hover:bg-slate-50">
+                <span class="text-blue-600 text-sm">💬</span>
+                <span>${p.comments}</span>
+              </button>
+              <button class="flex items-center justify-center gap-1 py-1 hover:bg-slate-50">
+                <span class="text-blue-600 text-sm">↗</span>
+                <span>${p.shares}</span>
+              </button>
+              <button class="flex items-center justify-center gap-1 py-1 text-red-600 hover:bg-red-50 rounded-r-lg text-[11px] whitespace-nowrap px-1">
+                <span>⚑</span>
+                <span>Şikayət et</span>
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      window.toggleLike = function (id) {
+        const post = posts.find((p) => p.id === id);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        renderFeed();
+      };
+
+      window.toggleRepost = function (id) {
+        const post = posts.find((p) => p.id === id);
+        if (!post) return;
+        post.reposted = !post.reposted;
+        post.reposts += post.reposted ? 1 : -1;
+        renderFeed();
+      };
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          searchBox.classList.toggle("hidden", activeTab !== "search");
+          document.querySelectorAll(".nav-btn").forEach((b) => {
+            b.className =
+              "nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-slate-700";
+          });
+          btn.className =
+            "nav-btn flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs font-bold text-blue-600 border-b-[3px] border-blue-600";
+          renderFeed();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderFeed();
+      });
+
+      document.getElementById("openModalBtn").addEventListener("click", () => {
+        composerModal.classList.remove("hidden");
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        composerModal.classList.add("hidden");
+      });
+
+      postForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const content = document.getElementById("postContent").value.trim();
+        const category = document.getElementById("postCategory").value;
+        if (!content) return;
+
+        posts.unshift({
+          id: Date.now().toString(),
+          author: "İstifadəçi",
+          initials: "İS",
+          avatarBg: "bg-gradient-to-b from-sky-500 to-blue-700",
+          verified: false,
+          timeAgo: "indicə",
+          category,
+          icon: category === "Azərbaycan" ? "🇦🇿" : category === "Texnologiya" ? "⚙️" : "🌐",
+          content,
+          likes: 0,
+          liked: false,
+          reposts: 0,
+          reposted: false,
+          comments: 0,
+          shares: 0,
+        });
+
+        document.getElementById("postContent").value = "";
+        composerModal.classList.add("hidden");
+        renderFeed();
+      });
+
+      renderFeed();
+    </script>
   </body>
 </html>
